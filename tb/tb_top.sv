@@ -107,7 +107,7 @@ module tb_top;
 
         if ($test$plusargs("DUMP_VCD")) begin
             $dumpfile("sim/waves/async_fifo.vcd");
-            $dumpvars(0, tb_top);
+            $dumpvars(0);
         end
 `ifdef VCS_FSDB
         if ($test$plusargs("DUMP_FSDB")) begin

@@ -7,6 +7,7 @@
 SIMULATOR = VCS
 
 FSDB_PATH = /home/cad/eda/SYNOPSYS/verdi_vX-2025.06/verdi/X-2025.06/share/PLI/VCS/LINUX64
+export VERDI_HOME ?= /home/cad/eda/SYNOPSYS/verdi_vX-2025.06/verdi/X-2025.06
 
 # Paths relative to sim/
 RTL  = ../rtl/Async_fifo_rtl.sv
@@ -24,11 +25,10 @@ VSIMOPT    = -vopt -voptargs=+acc
 VSIMCOV    = -coverage -sva
 VSIMBATCH  = -c -do "log -r /*; coverage save -onexit $(COV_OUT); run -all; exit"
 
-# VCS options
+# VCS options (Verdi 2024.09+ uses -debug_access+all -kdb + VERDI_HOME; legacy -P novas.tab/pli.a removed)
 VCS_CM     = -cm line+cond+fsm+tgl+branch+assert
 VCS_FLAGS  = -l vcs.log -timescale=1ns/1ps -sverilog -ntb_opts uvm-1.2 +define+VCS_FSDB \
-             -debug_access+all -full64 -kdb -lca $(VCS_CM) \
-             -P $(FSDB_PATH)/novas.tab $(FSDB_PATH)/pli.a
+             -debug_access+all -full64 -kdb -lca $(VCS_CM)
 
 help:
 	@echo "============================================================================================================="

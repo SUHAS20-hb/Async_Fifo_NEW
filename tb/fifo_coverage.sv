@@ -97,6 +97,7 @@ class fifo_coverage extends uvm_component;
     // Covergroups (Minimum scope: C-01 .. C-10)
     // -------------------------------------------------------------------------
     covergroup cg_wr_domain;
+        option.per_instance = 1;
         // C-01 (write reset x full)
         cp_w_rst: coverpoint w_rst_s {
             bins in_reset = {1'b1};
@@ -147,6 +148,7 @@ class fifo_coverage extends uvm_component;
     endgroup : cg_wr_domain
 
     covergroup cg_rd_domain;
+        option.per_instance = 1;
         // C-01 (read reset x empty)
         cp_r_rst: coverpoint r_rst_s {
             bins in_reset = {1'b1};
@@ -198,6 +200,7 @@ class fifo_coverage extends uvm_component;
 
     // C-04: Simultaneous R/W occupancy overlap
     covergroup cg_sim_rw;
+        option.per_instance = 1;
         cp_sim_occ: coverpoint sim_occ_s {
             bins sim_rw_near_empty = {[1 : OCC_NEAR_LO_MAX]};
             bins sim_rw_mid        = {[(OCC_NEAR_LO_MAX + 1) : (OCC_NEAR_HI_MIN - 1)]};
@@ -207,6 +210,7 @@ class fifo_coverage extends uvm_component;
 
     // C-05: True occupancy buckets
     covergroup cg_occ;
+        option.per_instance = 1;
         cp_occ: coverpoint occ_s {
             bins occ_empty = {0};
             bins occ_low   = {[1 : (OCC_Q1 - 1)]};
@@ -218,6 +222,7 @@ class fifo_coverage extends uvm_component;
 
     // C-08: Clock ratio regimes
     covergroup cg_clk_ratio;
+        option.per_instance = 1;
         cp_regime: coverpoint clk_regime_s {
             bins fast_w_slow_r      = {CLK_FAST_W_SLOW_R};
             bins near_equal_shifted = {CLK_NEAR_EQUAL};
@@ -227,6 +232,7 @@ class fifo_coverage extends uvm_component;
 
     // C-09: Payload data corner patterns (write & read)
     covergroup cg_wr_data;
+        option.per_instance = 1;
         cp_pat: coverpoint wr_pat_s {
             bins all_zeros = {PAT_ZERO};
             bins all_ones  = {PAT_ONES};
@@ -239,6 +245,7 @@ class fifo_coverage extends uvm_component;
     endgroup : cg_wr_data
 
     covergroup cg_rd_data;
+        option.per_instance = 1;
         cp_pat: coverpoint rd_pat_s {
             bins all_zeros = {PAT_ZERO};
             bins all_ones  = {PAT_ONES};
@@ -254,6 +261,7 @@ class fifo_coverage extends uvm_component;
     // Stretch Covergroups (C-11 & C-12) — kept separate from minimum scope
     // -------------------------------------------------------------------------
     covergroup cg_stretch_param;
+        option.per_instance = 1;
         cp_cfg: coverpoint param_cfg_s {
             bins cfg_8x128 = {CFG_8X128};
             bins cfg_16x16 = {CFG_16X16};
@@ -262,6 +270,7 @@ class fifo_coverage extends uvm_component;
     endgroup : cg_stretch_param
 
     covergroup cg_stretch_mid_reset;
+        option.per_instance = 1;
         cp_mid_rst_occ: coverpoint occ_s {
             bins rst_at_empty = {0};
             bins rst_at_mid   = {[1 : (DEPTH - 1)]};
