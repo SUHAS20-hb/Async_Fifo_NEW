@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="390" fill="#ffffff" rx="6"/>
+  <rect width="860" height="44" fill="#0f172a" rx="6"/>
+  <rect y="34" width="860" height="10" fill="#0f172a"/>
+  <text x="16" y="27" fill="#ffffff" font-size="14" font-weight="700">W-06: Simultaneous R/W Across Asymmetric Clocks (F-06)</text>
+  <text x="844" y="27" fill="#94a3b8" font-size="11" text-anchor="end">Example: Fast fw_clk vs Slow fr_clk — conservative full deassertion lag</text>
+
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="200" y1="52" x2="200" y2="345"/>
+    <line x1="320" y1="52" x2="320" y2="345"/>
+    <line x1="440" y1="52" x2="440" y2="345"/>
+    <line x1="560" y1="52" x2="560" y2="345"/>
+    <line x1="680" y1="52" x2="680" y2="345"/>
+    <line x1="800" y1="52" x2="800" y2="345"/>
+  </g>
+
+  <rect x="320" y="52" width="240" height="293" fill="#fefce8" opacity="0.7"/>
+  <text x="440" y="67" fill="#a16207" font-size="11" font-weight="700" text-anchor="middle">2-FF CDC Sync + Reg Lag (~2-3 fw_clk cycles)</text>
+
+  <g font-size="12" font-weight="600" fill="#1e293b">
+    <text x="16" y="95">fw_clk (fast)</text>
+    <text x="16" y="130">w_en</text>
+    <text x="16" y="165">full</text>
+    <text x="16" y="205">fr_clk (slow)</text>
+    <text x="16" y="240">r_en</text>
+    <text x="16" y="275">empty</text>
+    <text x="16" y="310">dout [7:0]</text>
+    <text x="16" y="340">True Occ</text>
+  </g>
+
+  <!-- fast fw_clk -->
+  <path d="M130,100 H160 V82 H180 V100 H200 V82 H220 V100 H240 V82 H260 V100 H280 V82 H300 V100 H320 V82 H340 V100 H360 V82 H380 V100 H400 V82 H420 V100 H440 V82 H460 V100 H480 V82 H500 V100 H520 V82 H540 V100 H560 V82 H580 V100 H600 V82 H620 V100 H640 V82 H660 V100 H680 V82 H700 V100 H720 V82 H740 V100 H760 V82 H780 V100 H800 V82 H830" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+  <!-- w_en continuous -->
+  <path d="M130,135 H150 V117 H810 V135 H830" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="480" y="113" fill="#1d4ed8" font-size="10" text-anchor="middle">w_en=1 (writes accepted only when full==0)</text>
+
+  <!-- full high until synced after read at 320 -->
+  <path d="M130,170 H200 V152 H560 V170 H680 V152 H830" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="380" y="148" fill="#b91c1c" font-size="10" font-weight="600" text-anchor="middle">full=1 safely holds until read syncs (~3 fw_clk)</text>
+
+  <!-- slow fr_clk (edges at 180, 320, 460, 600, 740) -->
+  <path d="M130,210 H180 V192 H250 V210 H320 V192 H390 V210 H460 V192 H530 V210 H600 V192 H670 V210 H740 V192 H810 V210 H830" fill="none" stroke="#0284c7" stroke-width="2"/>
+
+  <!-- r_en -->
+  <path d="M130,245 H290 V227 H810 V245 H830" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="320" cy="227" r="4" fill="#7c3aed"/>
+
+  <!-- empty -->
+  <path d="M130,280 H830" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="480" y="274" fill="#15803d" font-size="10" text-anchor="middle">0 (FIFO stays near full while fast writer outpaces slow reader)</text>
+
+  <!-- dout -->
+  <polygon points="130,305 315,305 325,296 455,296 465,305 455,314 325,314" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="390" y="309" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">D0 (read at 320)</text>
+  <polygon points="465,305 475,296 595,296 605,305 595,314 475,314" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="535" y="309" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">D1 (read at 460)</text>
+  <polygon points="605,305 615,296 735,296 745,305 735,314 615,314" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="675" y="309" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">D2 (read at 600)</text>
+
+  <!-- True occ -->
+  <text x="260" y="340" fill="#334155" font-size="11" text-anchor="middle">128</text>
+  <text x="440" y="340" fill="#a16207" font-size="11" font-weight="700" text-anchor="middle">127 (full still 1 briefly)</text>
+  <text x="620" y="340" fill="#15803d" font-size="11" font-weight="700" text-anchor="middle">127 -&gt; 128 (full clears then refills)</text>
+
+  <rect x="16" y="356" width="828" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+  <text x="26" y="372" fill="#334155" font-size="11">Checkpoints: Test runs all 3 ratios (fast-W/slow-R, ~equal shifted, slow-W/fast-R); A-09 guarantees 0 &lt;= occ &lt;= 128 at all times.</text>
+</svg>

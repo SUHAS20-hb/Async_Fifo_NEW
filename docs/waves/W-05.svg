@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="390" fill="#ffffff" rx="6"/>
+  <rect width="860" height="44" fill="#0f172a" rx="6"/>
+  <rect y="34" width="860" height="10" fill="#0f172a"/>
+  <text x="16" y="27" fill="#ffffff" font-size="14" font-weight="700">W-05: Pointer Wrap-Around at DEPTH (128) &amp; 2*DEPTH (256) (F-05, F-08)</text>
+  <text x="844" y="27" fill="#94a3b8" font-size="11" text-anchor="end">g_wptr / g_rptr change by exactly 1 bit at every wrap boundary</text>
+
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="210" y1="52" x2="210" y2="345"/>
+    <line x1="330" y1="52" x2="330" y2="345"/>
+    <line x1="480" y1="52" x2="480" y2="345"/>
+    <line x1="600" y1="52" x2="600" y2="345"/>
+    <line x1="720" y1="52" x2="720" y2="345"/>
+  </g>
+
+  <rect x="210" y="52" width="120" height="293" fill="#eff6ff" opacity="0.65"/>
+  <text x="270" y="67" fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle">1st Lap Wrap (127-&gt;128)</text>
+  <rect x="600" y="52" width="120" height="293" fill="#ecfdf5" opacity="0.75"/>
+  <text x="660" y="67" fill="#047857" font-size="11" font-weight="700" text-anchor="middle">2nd Lap Wrap (255-&gt;0)</text>
+
+  <g font-size="12" font-weight="600" fill="#1e293b">
+    <text x="16" y="95">fw_clk / w_en=1</text>
+    <text x="16" y="130">b_wptr [7:0]</text>
+    <text x="16" y="165">g_wptr [7:0]</text>
+    <text x="16" y="200">full (mid-stream)</text>
+    <text x="16" y="240">b_rptr [7:0]</text>
+    <text x="16" y="275">g_rptr [7:0]</text>
+    <text x="16" y="310">empty (mid-stream)</text>
+    <text x="16" y="338">Hamming dist</text>
+  </g>
+
+  <!-- fw_clk indicator -->
+  <path d="M130,100 H210 V82 H270 V100 H330 V82 H390 V100 H480 V82 H540 V100 H600 V82 H660 V100 H720 V82 H780 V100 H830" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+
+  <!-- b_wptr -->
+  <polygon points="130,125 205,116 325,116 335,125 325,134 205,134" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="270" y="129" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">8'h7F -&gt; 8'h80</text>
+  <polygon points="335,125 345,116 475,116 485,125 475,134 345,134" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="410" y="129" fill="#475569" font-size="11" text-anchor="middle">... streaming ...</text>
+  <polygon points="485,125 495,116 595,116 605,125 595,134 495,134" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="545" y="129" fill="#1e3a8a" font-size="11" text-anchor="middle">8'hFE .. 8'hFF</text>
+  <polygon points="605,125 615,116 715,116 725,125 715,134 615,134" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="665" y="129" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">8'hFF -&gt; 8'h00</text>
+  <polygon points="725,125 735,116 830,116 830,134 735,134" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="780" y="129" fill="#475569" font-size="11" text-anchor="middle">8'h01 ..</text>
+
+  <!-- g_wptr -->
+  <polygon points="130,160 205,151 325,151 335,160 325,169 205,169" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="270" y="164" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">8'h40 -&gt; 8'hC0</text>
+  <polygon points="335,160 345,151 595,151 605,160 595,169 345,169" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="470" y="164" fill="#0369a1" font-size="11" text-anchor="middle">... 1-bit Gray steps ... 8'h80</text>
+  <polygon points="605,160 615,151 715,151 725,160 715,169 615,169" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="665" y="164" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">8'h80 -&gt; 8'h00</text>
+  <polygon points="725,160 735,151 830,151 830,169 735,169" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="780" y="164" fill="#0369a1" font-size="11" text-anchor="middle">8'h01 ..</text>
+
+  <!-- full -->
+  <path d="M130,205 H830" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="480" y="199" fill="#15803d" font-size="10" font-weight="600" text-anchor="middle">0 (no false full across wrap boundaries because b_rptr tracks behind by &lt; 128)</text>
+
+  <!-- b_rptr -->
+  <polygon points="130,235 205,226 325,226 335,235 325,244 205,244" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="270" y="239" fill="#475569" font-size="11" text-anchor="middle">8'h77 -&gt; 8'h78</text>
+  <polygon points="335,235 345,226 475,226 485,235 475,244 345,244" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="410" y="239" fill="#92400e" font-size="11" font-weight="600" text-anchor="middle">8'h7F -&gt; 8'h80</text>
+  <polygon points="485,235 495,226 715,226 725,235 715,244 495,244" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="610" y="239" fill="#475569" font-size="11" text-anchor="middle">... draining through 8'hFF ...</text>
+  <polygon points="725,235 735,226 830,226 830,244 735,244" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="780" y="239" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">8'hFF -&gt; 8'h00</text>
+
+  <!-- g_rptr -->
+  <polygon points="130,270 335,261 485,261 495,270 485,279 335,279" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="410" y="274" fill="#0369a1" font-size="11" font-weight="600" text-anchor="middle">8'h40 -&gt; 8'hC0 (1 bit)</text>
+  <polygon points="495,270 715,261 830,261 830,279 715,279" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="770" y="274" fill="#166534" font-size="11" font-weight="600" text-anchor="middle">8'h80 -&gt; 8'h00</text>
+
+  <!-- empty -->
+  <path d="M130,315 H830" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text x="480" y="309" fill="#15803d" font-size="10" font-weight="600" text-anchor="middle">0 (no false empty while unread data remains in FIFO)</text>
+
+  <!-- Hamming -->
+  <text x="270" y="340" fill="#1d4ed8" font-size="11" font-weight="700" text-anchor="middle">1 bit (MSB flip)</text>
+  <text x="665" y="340" fill="#047857" font-size="11" font-weight="700" text-anchor="middle">1 bit (MSB flip)</text>
+
+  <rect x="16" y="356" width="828" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+  <text x="26" y="372" fill="#334155" font-size="11">Checkpoints: Stream &gt;= 300 bytes; C-07 hits 7F-&gt;80 and FF-&gt;00 wraps; A-06 verifies 1-bit Gray steps; scoreboard matches every byte.</text>
+</svg>

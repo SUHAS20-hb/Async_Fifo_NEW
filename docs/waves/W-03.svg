@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="420" fill="#ffffff" rx="6"/>
+  <rect width="860" height="44" fill="#0f172a" rx="6"/>
+  <rect y="34" width="860" height="10" fill="#0f172a"/>
+  <text x="16" y="27" fill="#ffffff" font-size="14" font-weight="700">W-03: Fill to Full, Overflow Write Blocking &amp; overflow Pulse (F-03, F-08)</text>
+  <text x="844" y="27" fill="#94a3b8" font-size="11" text-anchor="end">w_en &amp;&amp; full freezes b_wptr/mem and asserts overflow on next fw_clk</text>
+
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="180" y1="52" x2="180" y2="375"/>
+    <line x1="270" y1="52" x2="270" y2="375"/>
+    <line x1="360" y1="52" x2="360" y2="375"/>
+    <line x1="450" y1="52" x2="450" y2="375"/>
+    <line x1="540" y1="52" x2="540" y2="375"/>
+    <line x1="630" y1="52" x2="630" y2="375"/>
+    <line x1="720" y1="52" x2="720" y2="375"/>
+  </g>
+
+  <rect x="450" y="52" width="270" height="323" fill="#fff7ed" opacity="0.7"/>
+  <text x="585" y="67" fill="#c2410c" font-size="11" font-weight="700" text-anchor="middle">Overflow Attempts (full=1, w_en=1) -&gt; Ignored + overflow=1</text>
+
+  <g font-size="12" font-weight="600" fill="#1e293b">
+    <text x="16" y="95">fw_clk</text>
+    <text x="16" y="128">w_en</text>
+    <text x="16" y="160">din [7:0]</text>
+    <text x="16" y="195">b_wptr</text>
+    <text x="16" y="230">g_wptr</text>
+    <text x="16" y="265">full</text>
+    <text x="16" y="300">overflow</text>
+    <text x="16" y="335">r_en (fr_clk)</text>
+    <text x="16" y="365">mem[127]</text>
+  </g>
+
+  <path d="M130,100 H180 V82 H225 V100 H270 V82 H315 V100 H360 V82 H405 V100 H450 V82 H495 V100 H540 V82 H585 V100 H630 V82 H675 V100 H720 V82 H765 V100 H830" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M130,133 H160 V115 H650 V133 H830" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="410" y="111" fill="#1d4ed8" font-size="10" text-anchor="middle">w_en=1 drops at 650 (after 2 overflow attempts at 450 &amp; 540)</text>
+
+  <polygon points="130,155 175,146 265,146 275,155 265,164 175,164" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="225" y="159" fill="#1e3a8a" font-size="11" font-weight="600" text-anchor="middle">8'h7E (126)</text>
+  <polygon points="275,155 285,146 355,146 365,155 355,164 285,164" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="159" fill="#1e3a8a" font-size="11" font-weight="600" text-anchor="middle">8'h7F (127)</text>
+  <polygon points="365,155 375,146 445,146 455,155 445,164 375,164" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="410" y="159" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">8'hCE (last ok)</text>
+  <polygon points="455,155 465,146 535,146 545,155 535,164 465,164" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="500" y="159" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">8'hDE (drop)</text>
+  <polygon points="545,155 555,146 625,146 635,155 625,164 555,164" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="590" y="159" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">8'hAD (drop)</text>
+
+  <polygon points="130,190 265,190 275,181 355,181 365,190 355,199 275,199 265,190" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="200" y="194" fill="#475569" font-size="10" text-anchor="middle">8'h7E</text>
+  <text x="315" y="194" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">8'h7F</text>
+  <polygon points="365,190 375,181 445,181 455,190 445,199 375,199" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="410" y="194" fill="#1e293b" font-size="11" font-weight="600" text-anchor="middle">8'h7F</text>
+  <polygon points="455,190 465,181 830,181 830,199 465,199" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="645" y="194" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">8'h80 (frozen despite w_en=1 while full=1)</text>
+
+  <polygon points="130,225 355,225 365,216 445,216 455,225 445,234 365,234 355,225" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="240" y="229" fill="#0369a1" font-size="10" text-anchor="middle">8'h41</text>
+  <text x="405" y="229" fill="#0369a1" font-size="11" font-weight="600" text-anchor="middle">8'h40</text>
+  <polygon points="455,225 465,216 830,216 830,234 465,234" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="645" y="229" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">8'hC0 (frozen; matches ~sync_g_rptr[7:6])</text>
+
+  <path d="M130,270 H450 V252 H830" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="640" y="248" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">full=1 (asserted at 128th accepted write)</text>
+
+  <!-- overflow pulses 1 cycle after w_en && full (540..720) then drops at 720 -->
+  <path d="M130,305 H540 V287 H720 V305 H830" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="630" y="283" fill="#c2410c" font-size="10" font-weight="700" text-anchor="middle">overflow=1 (1 cycle after w_en &amp;&amp; full; drops to 0 when w_en=0)</text>
+
+  <path d="M130,340 H830" fill="none" stroke="#64748b" stroke-width="1.8"/>
+  <text x="480" y="334" fill="#64748b" font-size="10" text-anchor="middle">0 (no reads yet)</text>
+
+  <polygon points="130,360 445,360 455,351 830,351 830,369 455,369 445,360" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="290" y="356" fill="#475569" font-size="10" text-anchor="middle">8'h00</text>
+  <text x="645" y="364" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">8'hCE (preserved — NOT overwritten; A-10 checks stability)</text>
+
+  <rect x="16" y="386" width="828" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+  <text x="26" y="402" fill="#334155" font-size="11">Checkpoints: A-03 freezes pointers, A-10 freezes mem[127], A-11 enforces full==1 at DEPTH, A-16 checks overflow pulse &amp; 0-&gt;1-&gt;0.</text>
+</svg>

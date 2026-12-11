@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="860" height="390" fill="#ffffff" rx="6"/>
+  <rect width="860" height="44" fill="#0f172a" rx="6"/>
+  <rect y="34" width="860" height="10" fill="#0f172a"/>
+  <text x="16" y="27" fill="#ffffff" font-size="14" font-weight="700">W-08: Simultaneous Mid-Operation Reset Recovery (Stretch, F-10)</text>
+  <text x="844" y="27" fill="#94a3b8" font-size="11" text-anchor="end">w_res=0 &amp; r_res=0 together flush traffic cleanly with zero stale reads</text>
+
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="200" y1="52" x2="200" y2="345"/>
+    <line x1="340" y1="52" x2="340" y2="345"/>
+    <line x1="500" y1="52" x2="500" y2="345"/>
+    <line x1="650" y1="52" x2="650" y2="345"/>
+    <line x1="780" y1="52" x2="780" y2="345"/>
+  </g>
+
+  <rect x="340" y="52" width="160" height="293" fill="#fef2f2" opacity="0.65"/>
+  <text x="420" y="67" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">Mid-Op Async Reset</text>
+
+  <g font-size="12" font-weight="600" fill="#1e293b">
+    <text x="16" y="95">fw_clk / fr_clk</text>
+    <text x="16" y="130">w_res &amp; r_res</text>
+    <text x="16" y="165">w_en / din</text>
+    <text x="16" y="200">full</text>
+    <text x="16" y="235">empty</text>
+    <text x="16" y="270">r_en</text>
+    <text x="16" y="305">dout [7:0]</text>
+    <text x="16" y="338">Golden Queue</text>
+  </g>
+
+  <!-- clocks -->
+  <path d="M130,100 H200 V82 H235 V100 H270 V82 H305 V100 H340 V82 H375 V100 H410 V82 H445 V100 H500 V82 H535 V100 H570 V82 H605 V100 H650 V82 H685 V100 H720 V82 H780 V100 H830" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+
+  <!-- w_res & r_res -->
+  <path d="M130,117 H340 V135 H500 V117 H830" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="235" y="112" fill="#15803d" font-size="10" text-anchor="middle">1 (active FIFO traffic)</text>
+  <text x="420" y="148" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">0 (asserted together)</text>
+  <text x="665" y="112" fill="#15803d" font-size="10" text-anchor="middle">1 (clean restart)</text>
+
+  <!-- w_en / din -->
+  <polygon points="130,160 150,151 330,151 340,160 330,169 150,169" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240" y="164" fill="#1e3a8a" font-size="11" text-anchor="middle">w_en=1: OLD_0..OLD_N</text>
+  <line x1="340" y1="160" x2="540" y2="160" stroke="#64748b" stroke-width="1.8"/>
+  <text x="440" y="154" fill="#64748b" font-size="10" text-anchor="middle">w_en=0 in reset</text>
+  <polygon points="540,160 550,151 640,151 650,160 640,169 550,169" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="595" y="164" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">w_en=1: NEW_0</text>
+  <line x1="650" y1="160" x2="830" y2="160" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- full (could be 1 before reset, immediately drops to 0 on negedge w_res) -->
+  <path d="M130,205 H200 V187 H340 V205 H830" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="270" y="183" fill="#b91c1c" font-size="10" text-anchor="middle">1 (e.g. full before reset)</text>
+  <text x="585" y="199" fill="#15803d" font-size="10" font-weight="600" text-anchor="middle">0 (cleared immediately on negedge w_res)</text>
+
+  <!-- empty (0 during traffic, jumps to 1 immediately on negedge r_res, drops after NEW_0 syncs) -->
+  <path d="M130,240 H340 V222 H650 V240 H780 V222 H830" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="235" y="236" fill="#475569" font-size="10" text-anchor="middle">0 (non-empty)</text>
+  <text x="495" y="218" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">1 (immediate on negedge r_res)</text>
+
+  <!-- r_en -->
+  <path d="M130,275 H160 V257 H330 V275 H670 V257 H780 V275 H830" fill="none" stroke="#7c3aed" stroke-width="2"/>
+
+  <!-- dout -->
+  <polygon points="130,300 170,291 330,291 340,300 330,309 170,309" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="250" y="304" fill="#1e3a8a" font-size="11" text-anchor="middle">OLD_0..OLD_k</text>
+  <polygon points="340,300 350,291 710,291 720,300 710,309 350,309" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="530" y="304" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">8'h00 (flushed; unread OLD_k+1..N discarded)</text>
+  <polygon points="720,300 730,291 830,291 830,309 730,309" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="780" y="304" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">NEW_0</text>
+
+  <!-- Queue -->
+  <text x="240" y="340" fill="#1e3a8a" font-size="11" text-anchor="middle">holds OLD items</text>
+  <text x="420" y="340" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">cleared (0)</text>
+  <text x="665" y="340" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">push NEW_0 -&gt; pop NEW_0</text>
+
+  <rect x="16" y="356" width="828" height="24" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+  <text x="26" y="372" fill="#334155" font-size="11">Checkpoints: Scoreboard clears golden queue on simultaneous reset; verifies NEW_0 is read cleanly without any leftover OLD bytes.</text>
+</svg>
