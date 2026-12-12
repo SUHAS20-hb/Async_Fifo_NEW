@@ -1,0 +1,24 @@
+# Simulator and build outputs (Part 7 / Part 9.2)
+work/
+sim_design/work/
+sim_design/logs/
+qrun.out
+*.wlf
+*.log
+transcript*
+modelsim.ini
+simv*
+csrc/
+*.vdb
+*.vcd
+*.fsdb
+covhtml*
+urgReport*
+merged_dir/
+novas*
+verdi*
+*.tmp
+*.key
+*hdrs.h
+*.swp
+.DS_Store
